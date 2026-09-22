@@ -18,7 +18,7 @@ export default function ScrollToTopButton() {
     <motion.button
       onClick={() => scrollTo(0)}
       aria-label="العودة إلى الأعلى"
-      className="fixed bottom-8 right-8 z-50 flex size-12 cursor-pointer items-center justify-center rounded-full border border-primary/60 bg-background/80 text-foreground shadow-lg shadow-black/30 backdrop-blur-md"
+      className="fixed bottom-20 right-5 z-50 flex size-12.5 cursor-pointer items-center justify-center rounded-full border border-primary/60 bg-background/80 text-foreground shadow-lg shadow-black/30 backdrop-blur-md"
       initial={false}
       animate={visible ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.8, y: 16 }}
       transition={{ duration: 0.3, ease: "easeOut" }}

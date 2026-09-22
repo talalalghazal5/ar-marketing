@@ -16,6 +16,7 @@ import Footer from "@/components/footer"
 import ScrollToTopButton from "@/components/scroll-to-top-button"
 import { Toaster } from "@workspace/ui/components/sonner"
 import { Metadata } from "next"
+import Script from "next/script"
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })
 
@@ -55,6 +56,11 @@ export default function RootLayout({
         adobe.variable
       )}
     >
+      <Script
+        data-gabster-widget
+        src="https://widget.gabster.ai/loader?cbid=6ab22d8e70bd9dd2370f93ae"
+        data-embed-type="widget"
+      ></Script>
       <body className="bg-transparent!" suppressHydrationWarning>
         <LenisProvider>
           <ThemeProvider>
