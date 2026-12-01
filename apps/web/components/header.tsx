@@ -18,6 +18,7 @@ import {
 const navLinks = [
   { label: "خدماتنا", href: "/#services" },
   { label: "أعمالنا", href: "/portfolio" },
+  {label: "باقاتنا", href: "/packages"},
   { label: "من نحن؟", href: "/#who-are-we" },
 ]
 
