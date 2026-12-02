@@ -1,3 +1,5 @@
+import { cache } from "react"
+import type { Metadata } from "next"
 import { getItem } from "@/app/actions/portfolio-actions"
 import SectionTemplate from "@/components/section-template"
 import ProjectHeader from "@/components/ProjectHeader"
@@ -17,10 +19,74 @@ import type {
   VFXPortfolioItem,
   MarketingPortfolioItem,
 } from "@/data/types"
+import { SITE_URL } from "@/lib/site"
 
-async function ProjectContent({ params }: { params: { id: string } }) {
+type PortfolioPageProps = {
+  params: Promise<{ id: string }>
+}
+
+const getCachedItem = cache(getItem)
+
+function getDescription(description: string) {
+  const normalized = description.trim().replace(/\s+/g, " ")
+  return normalized.length > 160
+    ? `${normalized.slice(0, 157).trimEnd()}...`
+    : normalized
+}
+
+export async function generateMetadata({
+  params,
+}: PortfolioPageProps): Promise<Metadata> {
   const { id } = await params
-  const item = await getItem(id)
+  const item = await getCachedItem(id)
+  const canonical = `/portfolio/${id}`
+
+  if (!item) {
+    return {
+      title: "المشروع غير متاح",
+      description: "تعذر العثور على تفاصيل هذا المشروع.",
+      alternates: {
+        canonical,
+      },
+      robots: {
+        index: false,
+        follow: false,
+      },
+    }
+  }
+
+  const description = getDescription(item.description)
+
+  return {
+    title: item.title,
+    description,
+    alternates: {
+      canonical,
+    },
+    openGraph: {
+      type: "article",
+      title: item.title,
+      description,
+      url: `${SITE_URL}${canonical}`,
+      images: [
+        {
+          url: item.image,
+          alt: item.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: item.title,
+      description,
+      images: [item.image],
+    },
+  }
+}
+
+async function ProjectContent({ params }: PortfolioPageProps) {
+  const { id } = await params
+  const item = await getCachedItem(id)
 
   if (!item) {
     return (
@@ -403,7 +469,7 @@ async function ProjectContent({ params }: { params: { id: string } }) {
   )
 }
 
-export default function Page({ params }: { params: { id: string } }) {
+export default function Page({ params }: PortfolioPageProps) {
   return (
     <div className="relative min-h-screen overflow-hidden bg-background">
       {/* Background Glows */}

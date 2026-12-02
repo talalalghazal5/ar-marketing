@@ -30,7 +30,7 @@ export default function WhoAreWeSection() {
             <Image
               src="/svg/bullseye.svg"
               fill
-              alt="target"
+              alt="هدف يرمز إلى نمو العلامات التجارية"
               className="rounded-lg object-cover opacity-25"
             />
           </div>

@@ -119,7 +119,11 @@ export default function Page() {
           </aside>
         </div>
         <SectionTemplate className="justify-start gap-20">
-          <SectionHeading title="الشروط والأحكام" className="w-full text-start!" />
+          <SectionHeading
+            title="الشروط والأحكام"
+            headingLevel={1}
+            className="w-full text-start!"
+          />
 
           <section className="flex flex-col gap-4" id="introduction">
             <h2 className="mb-11 font-thmanyah-heading text-4xl">مقدمة</h2>

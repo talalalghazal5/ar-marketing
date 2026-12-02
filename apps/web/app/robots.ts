@@ -1,12 +1,13 @@
-import { Metadata, MetadataRoute } from "next"
-import React from "react"
+import type { MetadataRoute } from "next"
+import { SITE_URL } from "@/lib/site"
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
       allow: "/",
+      disallow: "/api/",
     },
-    sitemap: "https://ar-growth.com/sitemap.xml",
+    sitemap: `${SITE_URL}/sitemap.xml`,
   }
 }

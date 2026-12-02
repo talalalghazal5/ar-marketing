@@ -5,6 +5,7 @@ import { PlayIcon, Star } from "@hugeicons/core-free-icons";
 import Link from "next/link";
 import Image from "next/image";
 import { buttonVariants } from "@workspace/ui/components/button";
+import JsonLd from "@/components/json-ld";
 import type {
   DevelopmentPortfolioItem,
   PhotographyPortfolioItem,
@@ -12,12 +13,31 @@ import type {
   VFXPortfolioItem,
   MarketingPortfolioItem
 } from "@/data/types";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 type ProjectHeaderProps = {
   item: DevelopmentPortfolioItem | PhotographyPortfolioItem | GraphicDesignPortfolioItem | VFXPortfolioItem | MarketingPortfolioItem;
 };
 
 export default function ProjectHeader({ item }: ProjectHeaderProps) {
+  const projectUrl = `${SITE_URL}/portfolio/${item.id}`;
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "@id": `${projectUrl}#project`,
+    name: item.title,
+    description: item.description,
+    image: item.image,
+    url: projectUrl,
+    genre: item.itemCategory,
+    creator: {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
+  };
+
   // Determine CTA text and URL based on category
   let ctaText = "طلب مشروع مشابه";
   let ctaUrl = "/#contact";
@@ -48,6 +68,7 @@ export default function ProjectHeader({ item }: ProjectHeaderProps) {
 
   return (
     <div className="relative w-full flex flex-col items-center not-md:px-5">
+      <JsonLd data={structuredData} />
       {/* Hero Image Section */}
       <div className="relative w-full aspect-21/9 sm:aspect-2.5/1 overflow-hidden rounded-3xl border border-border/40 shadow-2xl mt-8">
         <Image
