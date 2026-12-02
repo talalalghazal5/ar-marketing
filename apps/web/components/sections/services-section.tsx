@@ -11,45 +11,16 @@ import ServiceShowcaseCard from "@/components/service-showcase-card"
 import SectionTemplate from "@/components/section-template"
 import SectionHeading from "../section-heading"
 import { motion } from "motion/react"
+import { services } from "@/data/services"
 
-const servicesInfo = [
-  {
-    icon: CodeXmlIcon,
-    title: "البرمجة والتطوير",
-    description:
-      "تصميم وتطوير المواقع الإلكترونية، المتاجر الرقمية، لوحات التحكم، والأنظمة المخصصة باستخدام أحدث التقنيات وبأفضل معايير الأداء.",
-  },
-  {
-    icon: MarketingIcon,
-    title: "التسويق الرقمي",
-    description:
-      "إعداد الاستراتيجيات التسويقية، إدارة الحملات الإعلانية، تحسين الظهور في محركات البحث (SEO)، وتحليل الأداء لتحقيق نمو مستدام.",
-  },
-  {
-    icon: TradeMarkIcon,
-    title: "الهوية والعلامة التجارية",
-    description:
-      "بناء هوية بصرية متكاملة تشمل تصميم الشعارات، الألوان، الخطوط، ودليل الهوية بما يعكس شخصية علامتك التجارية.",
-  },
-  {
-    icon: InstagramIcon,
-    title: "إدارة وسائل التواصل الاجتماعي",
-    description:
-      "إدارة الحسابات، إعداد خطط المحتوى، تصميم المنشورات، كتابة النصوص التسويقية، والتفاعل مع الجمهور لتعزيز حضور العلامة التجارية.",
-  },
-  {
-    icon: Camera01Icon,
-    title: "تصوير المنتجات والإعلانات",
-    description:
-      "إنتاج صور احترافية للمنتجات، جلسات تصوير تجارية، وتصوير الحملات الإعلانية لإبراز منتجاتك بأفضل صورة.",
-  },
-  {
-    icon: Video02Icon,
-    title: "المونتاج والإنتاج المرئي",
-    description:
-      "مونتاج الفيديوهات، صناعة الإعلانات، الموشن جرافيك، وإخراج المحتوى المرئي بجودة احترافية تناسب مختلف المنصات.",
-  },
-]
+const serviceIcons = {
+  development: CodeXmlIcon,
+  "digital-marketing": MarketingIcon,
+  branding: TradeMarkIcon,
+  "social-media": InstagramIcon,
+  "product-photography": Camera01Icon,
+  "video-production": Video02Icon,
+}
 
 export default function ServicesSection() {
   return (
@@ -57,7 +28,7 @@ export default function ServicesSection() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{  margin: "-80px" }}
+        viewport={{ margin: "-80px" }}
         transition={{ duration: 0.6, ease: "easeOut" }}
       >
         <SectionHeading
@@ -68,16 +39,16 @@ export default function ServicesSection() {
         />
       </motion.div>
       <div className="grid w-full grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {servicesInfo.map((service, index) => (
+        {services.map((service, index) => (
           <motion.div
             key={index}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{  margin: "-60px" }}
+            viewport={{ margin: "-60px" }}
             transition={{ duration: 0.5, ease: "easeOut", delay: index * 0.1 }}
           >
             <ServiceShowcaseCard
-              icon={service.icon}
+              icon={serviceIcons[service.id]}
               title={service.title}
               description={service.description}
             />

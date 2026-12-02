@@ -15,6 +15,31 @@ import {
 import { cn } from "@workspace/ui/lib/utils"
 import Link from "next/link"
 import React from "react"
+import type { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "باقات التسويق الرقمي",
+  description:
+    "تعرّف على باقات AR Marketing للشركات الناشئة والشركات ذات التواجد الرقمي، واستكشف تفاصيل الخدمات والإضافات في كل باقة.",
+  alternates: {
+    canonical: "/packages",
+  },
+  openGraph: {
+    type: "website",
+    title: "باقات التسويق الرقمي",
+    description:
+      "استكشف باقات التسويق الرقمي وخدماتها للشركات الناشئة والشركات ذات التواجد الرقمي.",
+    url: "/packages",
+    images: ["/images/Marketing.jpg"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "باقات التسويق الرقمي",
+    description:
+      "استكشف باقات التسويق الرقمي وخدماتها للشركات الناشئة والشركات ذات التواجد الرقمي.",
+    images: ["/images/Marketing.jpg"],
+  },
+}
 
 export default function page() {
   return (
@@ -25,7 +50,8 @@ export default function page() {
       <SectionTemplate className="gap-10 pt-25">
         <SectionHeading
           title="باقاتنا"
-          subtitle="باقات مدروسة بعناية لتناسب احتياج مشروعك"
+          subtitle="اختر باقة تسويق تناسب مشروعك، سواء كنت تبدأ نشاطاً جديداً أو تطوّر حضوراً رقمياً قائماً."
+          headingLevel={1}
           className=""
         ></SectionHeading>
         <Tabs>

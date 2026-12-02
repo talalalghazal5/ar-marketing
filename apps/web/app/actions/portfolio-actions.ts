@@ -1,97 +1,15 @@
 "use server"
 
 import { PortfolioItem } from "@/data/types"
+import {
+  getPortfolioItems,
+  normalizePortfolioItem as normalizeItem,
+} from "@/lib/portfolio-data"
 
 const baseUrl = process.env.LARAVEL_BASE_URL
 
-const normalizeItem = (item: any): PortfolioItem => {
-  // Mapping from Arabic database category to English Next.js Category
-  const categoryMap: Record<string, string> = {
-    "برمجة وتطوير": "Development",
-    "تصميم": "Design",
-    "تسويق": "Marketing",
-    "تصوير": "Photography",
-    "مؤثرات بصرية": "Vfx"
-  }
-
-  // Mapping from Arabic category to API relationship name
-  const relMap: Record<string, string> = {
-    "برمجة وتطوير": "development",
-    "تصميم": "design",
-    "تسويق": "marketing",
-    "تصوير": "photography",
-    "مؤثرات بصرية": "vfx"
-  }
-
-  const category = categoryMap[item.itemCategory] || "Development"
-  const relKey = relMap[item.itemCategory] || "development"
-  // Extract specific fields based on the item category relationship
-  const typeRel = item[relKey] || {}
-
-  // Parse JSON fields safely if they arrive as strings
-  const parseJsonSafe = (data: any) => {
-    if (!data) return []
-    if (typeof data === 'string') {
-      try { return JSON.parse(data) } catch { return [] }
-    }
-    return Array.isArray(data) ? data : []
-  }
-  console.log("Normalizing item: ", item, "with typeRel: ", typeRel, "and category: ", item.itemCategory, "Relation key: ", relKey)
-  return {
-    ...item,
-    itemCategory: category as any,
-    status:
-      item.status == true || item.status == 1 ? "Completed" : "In Progress",
-    timeTook: item.timeTook ? `${item.timeTook} أيام` : "غير معروف",
-    image:
-      item.image
-        ? item.image
-        : "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=2026&auto=format&fit=crop",
-    
-    // Development specific
-    technologies: parseJsonSafe(typeRel.technologies),
-    features: parseJsonSafe(typeRel.features),
-    category: typeRel.category || "Unknown",
-    url: typeRel.url || "#",
-
-    // Design specific
-    brandOverview: typeRel.brandOverview || "",
-    brandGoals: parseJsonSafe(typeRel.brand_goals),
-
-    // Marketing specific
-    platforms: parseJsonSafe(typeRel.platforms),
-    results: parseJsonSafe(typeRel.results),
-
-    // Photography / VFX / Design specific galleries
-    gallery: parseJsonSafe(typeRel.galleryPhotography || typeRel.galleryVfx || typeRel.galleryDesign),
-    // Handle VFX result and overview - try relational data first, then fallback to root
-    result: (typeRel.result || item.result || ""),
-    overview: (typeRel.overview || item.overview || ""),
-  }
-}
-
 export async function getItems(): Promise<PortfolioItem[] | null> {
-  try {
-    const response = await fetch(`${baseUrl}/api/items`, {
-      headers: {
-        "Accept": "application/json",
-        "Content-Type": "application/json"
-      },
-      method: "GET"
-    })
-    if (!response.ok) {
-      return null
-    }
-    const data = await response.json()
-    // Laravel's paginate() returns the items in the 'data' field
-    const items = data.data || data.items || data
-    const normalizedItems = items.map(normalizeItem)
-    console.log(normalizedItems);
-    return Array.isArray(items) ? normalizedItems : []
-  } catch (error) {
-    console.log(error)
-    return null
-  }
+  return getPortfolioItems()
 }
 
 // Get a single item by ID

@@ -6,9 +6,8 @@ import { Input } from "@workspace/ui/components/input"
 import React, { useEffect, useState } from "react"
 import { Label } from "@workspace/ui/components/label"
 import { Skeleton } from "@workspace/ui/components/skeleton"
-import { PortfolioItem } from "@/data/types"
+import type { PortfolioItem } from "@/data/types"
 import {
-  getItems,
   searchByTitle,
   searchByType,
 } from "@/app/actions/portfolio-actions"
@@ -22,8 +21,14 @@ import {
   CardTitle,
 } from "@workspace/ui/components/card"
 
-export default function PortfolioClient() {
-  const [items, setFilteredItems] = React.useState<PortfolioItem[]>([])
+export default function PortfolioClient({
+  initialItems,
+}: {
+  initialItems: PortfolioItem[] | null
+}) {
+  const [items, setFilteredItems] = React.useState<PortfolioItem[]>(
+    initialItems ?? []
+  )
   const [searchQuery, setSearchQuery] = useState("")
   const [debouncedQuery] = useDebounceValue(searchQuery, 400)
   const [loading, setLoading] = useState<boolean>(false)
@@ -36,6 +41,10 @@ export default function PortfolioClient() {
     Marketing: false,
   })
 
+  const hasActiveFilters = Object.values(filters).some(Boolean)
+  const initialDataUnavailable =
+    initialItems === null && searchQuery.trim() === "" && !hasActiveFilters
+
   useEffect(() => {
     const fetchData = async () => {
       setLoading(true)
@@ -43,48 +52,41 @@ export default function PortfolioClient() {
         (key) => filters[key as keyof typeof filters]
       )
 
+      if (debouncedQuery.trim() === "" && activeFilters.length === 0) {
+        setFilteredItems(initialItems ?? [])
+        setLoading(false)
+        return
+      }
+
       let fetchedItems: PortfolioItem[] = []
 
-      // 1. If there's a search query, fetch by title
       if (debouncedQuery.trim() !== "") {
         const data = await searchByTitle(debouncedQuery)
         fetchedItems = data || []
 
-        // Apply category filters locally to the search results
         if (activeFilters.length > 0) {
           fetchedItems = fetchedItems.filter((item) =>
             activeFilters.includes(item.itemCategory)
           )
         }
-      }
-      // 2. If there are filters but no search query, hit the backend category API!
-      else if (activeFilters.length > 0) {
+      } else {
         const promises = activeFilters.map((filter) =>
           searchByType(filter.toLowerCase())
         )
         const results = await Promise.all(promises)
-
-        // Combine all results into one array
         const combined = results.flat().filter(Boolean) as PortfolioItem[]
-        // Remove duplicate items (if any backend overlap exists)
         fetchedItems = Array.from(
           new Map(combined.map((item) => [item.id, item])).values()
         )
       }
-      // 3. Otherwise, fetch default latest items
-      else {
-        const data = await getItems()
-        fetchedItems = data || []
-      }
 
-      // 4. Sort the list alphabetically by title (name)
       fetchedItems.sort((a, b) => a.title.localeCompare(b.title))
 
       setFilteredItems(fetchedItems)
       setLoading(false)
     }
     fetchData()
-  }, [debouncedQuery, filters])
+  }, [debouncedQuery, filters, initialItems])
 
   if (loading) {
     return (
@@ -295,7 +297,9 @@ export default function PortfolioClient() {
         </div>
       ) : (
         <div className="flex min-h-60 items-center justify-center rounded-2xl border border-dashed border-border/60 bg-card/40 p-8 text-center font-thmanyah-subheading-sans text-muted-foreground align-self-stretch">
-          لا توجد أعمال لعرضها
+          {initialDataUnavailable
+            ? "تعذر تحميل الأعمال حالياً."
+            : "لا توجد أعمال مطابقة لبحثك."}
         </div>
       )}
     </div>
