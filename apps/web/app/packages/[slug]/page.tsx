@@ -160,7 +160,7 @@ export default async function Page({ params }: PackagePageProps) {
         <h2 className="font-thmanyah-serif text-lg sm:text-xl">
           الميزات الأساسية
         </h2>
-        <div className="grid w-full max-w-5xl grid-cols-2 gap-3 self-center sm:grid-cols-4 sm:gap-4">
+        <div className={`grid w-full max-w-5xl grid-cols-${pkg.socialMediaActions.length} gap-3 self-center sm:grid-cols-${pkg.socialMediaActions.length} sm:gap-4`}>
           {pkg.socialMediaActions.map((a) => (
             <div
               key={a}
