@@ -55,17 +55,17 @@ export default function page() {
         <Tabs className="w-full">
           <TabsList
             variant={"line"}
-            className="mb-5 h-auto! not-md:w-full grid grid-cols-2 gap-1 font-thmanyah-subheading-sans not-md:inline-flex"
+            className="mb-5 grid h-auto! grid-cols-2 gap-1 font-thmanyah-subheading-sans not-md:inline-flex not-md:w-full"
           >
             <TabsTrigger
               value={"startup"}
-              className="h-auto! min-h-10 whitespace-normal px-2 py-2 text-center leading-tight sm:px-3"
+              className="h-auto! min-h-10 px-2 py-2 text-center leading-tight whitespace-normal sm:px-3"
             >
               للشركات الناشئة
             </TabsTrigger>
             <TabsTrigger
               value={"existing"}
-              className="h-auto! min-h-10 whitespace-normal px-2 py-2 text-center leading-tight sm:px-3"
+              className="h-auto! min-h-10 px-2 py-2 text-center leading-tight whitespace-normal sm:px-3"
             >
               للشركات ذات التواجد الرقمي
             </TabsTrigger>
@@ -84,7 +84,7 @@ export default function page() {
                         {pkg.name}
                       </h2>
                       <Separator className={"mt-5 bg-foreground/30"} />
-                      <ul className="mt-2 list-disc space-y-3 ps-5 pe-1 py-4 font-thmanyah-subheading-sans leading-relaxed sm:p-5">
+                      <ul className="mt-2 list-disc space-y-3 py-4 ps-5 pe-1 font-thmanyah-subheading-sans leading-relaxed sm:p-5">
                         {pkg.items.concat(pkg.socialMediaActions).map((i) => (
                           <li key={i}>{i}</li>
                         ))}
@@ -120,7 +120,7 @@ export default function page() {
                         {pkg.name}
                       </h2>
                       <Separator className={"mt-5 bg-foreground/30"} />
-                      <ul className="mt-2 list-disc space-y-3 ps-5 pe-1 py-4 font-thmanyah-subheading-sans leading-relaxed sm:p-5">
+                      <ul className="mt-2 list-disc space-y-3 py-4 ps-5 pe-1 font-thmanyah-subheading-sans leading-relaxed sm:p-5">
                         {pkg.items.concat(pkg.socialMediaActions).map((i) => (
                           <li key={i}>{i}</li>
                         ))}
@@ -147,15 +147,19 @@ export default function page() {
           <p className="font-thmanyah-subheading-sans text-sm">
             تريد باقة مخصصة لك؟
           </p>
-          <Button
-            variant={"link"}
-            className={
-              "h-auto max-w-full whitespace-normal text-center font-thmanyah-subheading-sans text-foreground underline"
-            }
+          <Link
+            href={"/packages/designer"}
+            className={cn(
+              buttonVariants({
+                variant: "link",
+                className:
+                  "h-auto max-w-full text-center font-thmanyah-subheading-sans whitespace-normal text-foreground underline",
+              })
+            )}
           >
             صمم باقتك الاحترافية التي تناسبك{" "}
             <HugeiconsIcon icon={ArrowLeft02Icon}></HugeiconsIcon>
-          </Button>
+          </Link>
         </div>
       </SectionTemplate>
     </div>

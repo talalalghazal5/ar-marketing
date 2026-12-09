@@ -56,11 +56,11 @@ export default function RootLayout({
         adobe.variable
       )}
     >
-      <Script
+      {/* <Script
         data-gabster-widget
         src="https://widget.gabster.ai/loader?cbid=6ab22d8e70bd9dd2370f93ae"
         data-embed-type="widget"
-      ></Script>
+      ></Script> */}
       <body className="bg-transparent!" suppressHydrationWarning>
         <LenisProvider>
           <ThemeProvider>
