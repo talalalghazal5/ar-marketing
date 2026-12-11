@@ -2,7 +2,6 @@
 import React from "react"
 import SectionTemplate from "../section-template"
 import SectionHeading from "../section-heading"
-import { NumberTicker } from "@workspace/ui/components/number-ticker"
 import { Separator } from "@workspace/ui/components/separator"
 import { motion } from "motion/react"
 
@@ -10,7 +9,7 @@ const stats = [
   { value: 120, suffix: "+", label: "مشروع مكتمل" },
   { value: 50, suffix: "+", label: "عميل سعيد" },
   { value: 6, suffix: "+", label: "خدمات متخصصة" },
-  { value: 98, suffix: "+", label: "نسبة رضا العملاء", prefix: "%" },
+  { value: 98, suffix: "%", label: "نسبة رضا العملاء" },
 ]
 
 export default function WhyUsSection() {
@@ -31,14 +30,11 @@ export default function WhyUsSection() {
               className="flex flex-col items-center gap-4"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{  margin: "-60px" }}
+              viewport={{  margin: "-60px", once: true }}
               transition={{ duration: 0.5, ease: "easeOut", delay: index * 0.1 }}
             >
               <div className="text-6xl md:text-4xl lg:text-6xl">
-                {stat.prefix && (
-                  <span className="text-4xl md:text-2xl lg:text-4xl text-muted-foreground">{stat.prefix}</span>
-                )}
-                <NumberTicker value={stat.value} className="font-bold text-primary!" />{" "}
+                <h3 className="inline font-bold text-primary!">{stat.value}</h3>{" "}
                 <span className="text-muted-foreground">{stat.suffix}</span>
               </div>
               <p className="font-thmanyah-serif text-2xl text-muted-foreground md:text-lg lg:text-2xl">
