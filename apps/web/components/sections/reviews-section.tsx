@@ -53,7 +53,7 @@ export default function ReviewsSection() {
           className="gap-3 text-start space-y-5 not-md:text-center"
         />
       </motion.div>
-      <motion.div
+      {/* <motion.div
         className="grid items-center gap-3 self-center sm:grid-cols-1 md:grid-cols-2 lg:max-w-[80%] lg:grid-cols-12"
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -72,7 +72,11 @@ export default function ReviewsSection() {
             quote={review.quote}
           />
         ))}
-      </motion.div>
+        
+      </motion.div> */}
+      <div className="w-full border rounded-2xl flex justify-center items-center text-foreground/60 bg-accent h-40 border-dashed border-primary">
+        under construction
+      </div>
     </SectionTemplate>
   )
 }
