@@ -43,9 +43,10 @@ export default function Footer() {
     { label: "الرئيسية", href: "/" },
     { label: "خدماتنا", href: "/#services" },
     { label: "أعمالنا", href: "/portfolio" },
+    {label: "باقاتنا", href: "/packages"},
     { label: "FAQ", href: "/#faq" },
     { label: "تواصل معنا", href: "/#contact" },
-    {label: "الشروط والأحكام", href: "/terms"}
+    { label: "الشروط والأحكام", href: "/terms" },
   ]
 
   return (
@@ -88,7 +89,9 @@ export default function Footer() {
               <FontAwesomeIcon className="size-7" icon={faFacebook} />
             </Link>
             <Link
-              href={"https://www.instagram.com/ar_comprehensive_marketing?igsh=MW5yankxYzNiaHk0Mg=="}
+              href={
+                "https://www.instagram.com/ar_comprehensive_marketing?igsh=MW5yankxYzNiaHk0Mg=="
+              }
               className={buttonVariants({
                 variant: "link",
                 className: "w-fit px-0! text-muted-foreground!",
@@ -108,7 +111,9 @@ export default function Footer() {
               <FontAwesomeIcon className="size-7" icon={faLinkedin} />
             </Link>
             <Link
-              href={"https://www.pinterest.com/https%3A%2F%2Fpin.it%2F40mYYvQC9?fbclid=IwdGRjcATq0-xjbGNrBOrT6XBkb2YFZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMzUwNjg1NTMxNzI4AAEer1w3WtSTQBxV3fcwEO2tkQngN2Zo0CVij4hKxSIot0W943PCqBQBv6Aubxc_aem_kRN1RK8LuhWUy3iZtWXhiQ"}
+              href={
+                "https://www.pinterest.com/https%3A%2F%2Fpin.it%2F40mYYvQC9?fbclid=IwdGRjcATq0-xjbGNrBOrT6XBkb2YFZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMzUwNjg1NTMxNzI4AAEer1w3WtSTQBxV3fcwEO2tkQngN2Zo0CVij4hKxSIot0W943PCqBQBv6Aubxc_aem_kRN1RK8LuhWUy3iZtWXhiQ"
+              }
               className={buttonVariants({
                 variant: "link",
                 className: "w-fit px-0! text-muted-foreground!",
@@ -126,7 +131,7 @@ export default function Footer() {
           <div className="flex items-center gap-3">
             <HugeiconsIcon icon={Phone} className="shrink-0" />
             <p dir="ltr" className="text-sm sm:text-base">
-              +963 983 728 578
+              +1 231 294 8124
             </p>
           </div>
         </div>
