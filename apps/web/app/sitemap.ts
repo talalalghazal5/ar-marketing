@@ -11,6 +11,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/packages`,
     },
     {
+      url: `${SITE_URL}/packages/designer`,
+    },
+    {
       url: `${SITE_URL}/portfolio`,
     },
     {

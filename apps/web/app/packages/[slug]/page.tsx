@@ -144,7 +144,7 @@ export default async function Page({ params }: PackagePageProps) {
             className="w-full not-md:text-center [&_h1]:text-3xl sm:[&_h1]:text-4xl lg:[&_h1]:text-5xl"
           ></SectionHeading>
           <Link
-            href={`https://wa.me/12312948124?text=${encodeURIComponent(buildWhatsAppMessage(pkg))}`}
+            href={`https://wa.me/963983728578?text=${encodeURIComponent(buildWhatsAppMessage(pkg))}`}
             className={cn(
               buttonVariants({
                 variant: "default",
