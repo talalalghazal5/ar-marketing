@@ -58,7 +58,7 @@ const structuredData = [
     url: SITE_URL,
     description: SITE_DESCRIPTION,
     email: "ARcomprehensivemarketing@gmail.com",
-    telephone: ["+12312948124", "+963983728578"],
+    telephone: "+12312948124",
     knowsAbout: services.map((service) => service.title),
     contactPoint: [
       {
@@ -70,9 +70,9 @@ const structuredData = [
       },
       {
         "@type": "ContactPoint",
-        telephone: "+963983728578",
+        telephone: "+12312948124",
         contactType: "WhatsApp",
-        url: "https://wa.me/963983728578",
+        url: "https://wa.me/12312948124",
         availableLanguage: "Arabic",
       },
     ],
