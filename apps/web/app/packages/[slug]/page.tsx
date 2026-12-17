@@ -124,7 +124,6 @@ export default async function Page({ params }: PackagePageProps) {
       url: SITE_URL,
     },
   }
-
   return (
     <div className="relative z-0 w-full scrollbar-none overflow-x-clip bg-background px-4 sm:px-6 lg:px-10">
       <JsonLd data={structuredData} />
@@ -160,7 +159,14 @@ export default async function Page({ params }: PackagePageProps) {
         <h2 className="font-thmanyah-serif text-lg sm:text-xl">
           الميزات الأساسية
         </h2>
-        <div className={`grid w-full max-w-5xl grid-cols-${pkg.socialMediaActions.length} gap-3 self-center sm:grid-cols-${pkg.socialMediaActions.length} sm:gap-4`}>
+        <div
+          className="grid w-full grid-cols-1 gap-3 self-center sm:gap-4 md:grid-cols-[repeat(var(--social-action-count),minmax(0,1fr))]"
+          style={
+            {
+              "--social-action-count": pkg.socialMediaActions.length,
+            } as React.CSSProperties
+          }
+        >
           {pkg.socialMediaActions.map((a) => (
             <div
               key={a}
