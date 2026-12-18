@@ -12,12 +12,12 @@ import Link from "next/link"
 
 export default function PackagesSection() {
   return (
-    <SectionTemplate className="gap-8 pt-24 sm:gap-10 sm:pt-25">
+    <SectionTemplate id="packages" className="gap-8 pt-24 sm:gap-10 sm:pt-25">
       <SectionHeading
         title="باقاتنا"
         subtitle="اختر باقة تسويق تناسب مشروعك، سواء كنت تبدأ نشاطاً جديداً أو تطوّر حضوراً رقمياً قائماً."
-        headingLevel={1}
-        className="w-full [&_h1]:text-3xl sm:[&_h1]:text-5xl"
+        headingLevel={2}
+        className="w-full [&_h2]:text-3xl sm:[&_h2]:text-5xl"
       ></SectionHeading>
       <Tabs className="w-full">
         <TabsList

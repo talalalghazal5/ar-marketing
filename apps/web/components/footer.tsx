@@ -43,7 +43,7 @@ export default function Footer() {
     { label: "الرئيسية", href: "/" },
     { label: "خدماتنا", href: "/#services" },
     { label: "أعمالنا", href: "/portfolio" },
-    {label: "باقاتنا", href: "/packages"},
+    {label: "باقاتنا", href: "/#packages"},
     { label: "FAQ", href: "/#faq" },
     { label: "تواصل معنا", href: "/#contact" },
     { label: "الشروط والأحكام", href: "/terms" },
