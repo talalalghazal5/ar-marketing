@@ -1,6 +1,11 @@
 import SectionHeading from "@/components/section-heading"
 import SectionTemplate from "@/components/section-template"
-import { addons, packages, type Package } from "@/data/packages"
+import {
+  addons,
+  getPackageDescription,
+  packages,
+  type Package,
+} from "@/data/packages"
 import { Separator } from "@workspace/ui/components/separator"
 import { buttonVariants } from "@workspace/ui/components/button"
 import { cn } from "@workspace/ui/lib/utils"
@@ -14,11 +19,6 @@ import { SITE_NAME, SITE_URL } from "@/lib/site"
 
 type PackagePageProps = {
   params: Promise<{ slug: string }>
-}
-
-function getPackageDescription(pkg: Package) {
-  const includedItems = [...pkg.items, ...pkg.socialMediaActions]
-  return `${categoryLabels[pkg.category]}: ${pkg.name}. تشمل ${includedItems.join("، ")}.`
 }
 
 export async function generateMetadata({
@@ -113,10 +113,15 @@ export default async function Page({ params }: PackagePageProps) {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": `${SITE_URL}/packages/${pkg.slug}#service`,
     name: `${pkg.name} - ${categoryLabels[pkg.category]}`,
     description,
     serviceType: categoryLabels[pkg.category],
     url: `${SITE_URL}/packages/${pkg.slug}`,
+    inLanguage: "ar",
+    isPartOf: {
+      "@id": `${SITE_URL}/#website`,
+    },
     provider: {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,

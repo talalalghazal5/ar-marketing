@@ -18,12 +18,17 @@ import { services } from "@/data/services"
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site"
 import { getPortfolioItems } from "@/lib/portfolio-data"
 import { Suspense } from "react"
+import PackagesSection from "@/components/sections/packages-section"
+import { categoryLabels, getPackageDescription, packages } from "@/data/packages"
 
 export const dynamic = "force-dynamic"
 
+const homeDescription =
+  "AR Marketing شركة تسويق رقمي تقدم الاستراتيجية وإدارة منصات التواصل والهوية البصرية والإعلانات وتحسين محركات البحث، مع باقات للشركات الناشئة والعلامات التجارية وباقات مخصصة."
+
 export const metadata: Metadata = {
   title: "شركة تسويق رقمي متكامل لنمو أعمالك",
-  description: SITE_DESCRIPTION,
+  description: homeDescription,
   alternates: {
     canonical: "/",
   },
@@ -32,7 +37,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: SITE_NAME,
     title: "شركة تسويق رقمي متكامل لنمو أعمالك",
-    description: SITE_DESCRIPTION,
+    description: homeDescription,
     images: [
       {
         url: "/images/Marketing.jpg",
@@ -43,7 +48,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "شركة تسويق رقمي متكامل لنمو أعمالك",
-    description: SITE_DESCRIPTION,
+    description: homeDescription,
     images: ["/images/Marketing.jpg"],
   },
 }
@@ -60,6 +65,9 @@ const structuredData = [
     email: "ARcomprehensivemarketing@gmail.com",
     telephone: "+12312948124",
     knowsAbout: services.map((service) => service.title),
+    hasOfferCatalog: {
+      "@id": `${SITE_URL}/#marketing-packages`,
+    },
     contactPoint: [
       {
         "@type": "ContactPoint",
@@ -90,6 +98,21 @@ const structuredData = [
   },
   {
     "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${SITE_URL}/#webpage`,
+    url: SITE_URL,
+    name: "شركة تسويق رقمي متكامل لنمو أعمالك",
+    description: homeDescription,
+    inLanguage: "ar",
+    isPartOf: {
+      "@id": `${SITE_URL}/#website`,
+    },
+    mainEntity: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+  },
+  {
+    "@context": "https://schema.org",
     "@type": "ItemList",
     name: "خدمات AR Marketing",
     itemListElement: services.map((service, index) => ({
@@ -103,6 +126,30 @@ const structuredData = [
           "@id": `${SITE_URL}/#organization`,
         },
         url: `${SITE_URL}/#services`,
+      },
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    "@id": `${SITE_URL}/#marketing-packages`,
+    name: "باقات التسويق الرقمي",
+    description:
+      "باقات تسويق رقمي للشركات الناشئة والعلامات التجارية ذات التواجد الرقمي، مع خيارات إضافية وباقة مخصصة.",
+    inLanguage: "ar",
+    itemListElement: packages.map((pkg, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "Service",
+        "@id": `${SITE_URL}/packages/${pkg.slug}#service`,
+        name: `${pkg.name} - ${categoryLabels[pkg.category]}`,
+        description: getPackageDescription(pkg),
+        serviceType: categoryLabels[pkg.category],
+        url: `${SITE_URL}/packages/${pkg.slug}`,
+        provider: {
+          "@id": `${SITE_URL}/#organization`,
+        },
       },
     })),
   },
@@ -152,6 +199,7 @@ export default function Page() {
           <FeaturedPortfolio itemsPromise={portfolioItemsPromise} />
         </Suspense>
       </SectionTemplate>
+      <PackagesSection />
       <VisionSection />
       <FaqSection />
       <ReviewsSection />

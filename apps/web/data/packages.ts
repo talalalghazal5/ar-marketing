@@ -151,6 +151,16 @@ export const categoryLabels: Record<PackageCategory, string> = {
   existing: "باقات الشركات ذات التواجد الرقمي",
 }
 
+export function getPackageDescription(pkg: Package) {
+  const includedItems = [...pkg.items, ...pkg.socialMediaActions]
+  const optionalAddons = pkg.addons.map((addon) => addons[addon].title)
+  const addonsDescription = optionalAddons.length
+    ? ` وتتضمن إضافات اختيارية مثل ${optionalAddons.join("، ")}.`
+    : ""
+
+  return `${categoryLabels[pkg.category]}: ${pkg.name}. تشمل ${includedItems.join("، ")}.${addonsDescription}`
+}
+
 export function getPackageBySlug(slug: string): Package | undefined {
   return packages.find((p) => p.slug === slug)
 }

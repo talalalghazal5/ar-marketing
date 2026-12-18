@@ -82,7 +82,7 @@ const structuredData = [
         "@type": "ListItem",
         position: 2,
         name: "باقات التسويق الرقمي",
-        item: `${SITE_URL}/packages`,
+        item: `${SITE_URL}/#packages`,
       },
       {
         "@type": "ListItem",
@@ -106,7 +106,7 @@ export default function page() {
           <Breadcrumb className="font-thmanyah-subheading-sans">
             <BreadcrumbList>
               <BreadcrumbItem>
-                <BreadcrumbLink render={<Link href={"/packages"} />}>
+                <BreadcrumbLink render={<Link href={"/#packages"} />}>
                   باقاتنا
                 </BreadcrumbLink>
               </BreadcrumbItem>
