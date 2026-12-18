@@ -18,6 +18,7 @@ import { services } from "@/data/services"
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site"
 import { getPortfolioItems } from "@/lib/portfolio-data"
 import { Suspense } from "react"
+import PackagesSection from "@/components/sections/packages-section"
 
 export const dynamic = "force-dynamic"
 
@@ -152,6 +153,7 @@ export default function Page() {
           <FeaturedPortfolio itemsPromise={portfolioItemsPromise} />
         </Suspense>
       </SectionTemplate>
+      <PackagesSection />
       <VisionSection />
       <FaqSection />
       <ReviewsSection />
