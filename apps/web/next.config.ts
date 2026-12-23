@@ -20,6 +20,11 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "gfniskluethzfojpjxom.supabase.co",
       },
+      {
+        protocol: "https",
+        hostname: "api.ar-growth.com",
+        pathname: "/storage/**",
+      },
     ],
   },
 }

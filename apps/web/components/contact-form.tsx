@@ -32,7 +32,11 @@ import {
 } from "@hugeicons/core-free-icons"
 import { sendContactEmail } from "@/app/actions/send-email"
 
-export default function ContactForm() {
+type ContactFormProps = {
+  orderDetails?: string
+}
+
+export default function ContactForm({ orderDetails }: ContactFormProps) {
   const countries = [
     {
       name: "المملكة العربية السعودية",
@@ -107,8 +111,27 @@ export default function ContactForm() {
     },
   })
 
-  const onSubmit = async (data: z.infer<typeof contactSchema>) => {
-    const whatsappMessage = `
+  const onSubmit = (data: z.infer<typeof contactSchema>) => {
+    const customerDetails = [
+      `الاسم الكامل: ${data.fullName}`,
+      `البريد الإلكتروني: ${data.email}`,
+      `البلد: ${countries.find((c) => c.value === data.country)?.name ?? data.country}`,
+      `نوع العمل: ${businesses.find((b) => b.value === data.business)?.name ?? data.business}`,
+      `المطلوب: ${data.message}`,
+    ]
+    const whatsappMessage = orderDetails
+      ? [
+          "مرحباً، أرغب بطلب الباقة التالية:",
+          "",
+          "بيانات التواصل:",
+          ...customerDetails,
+          "",
+          "تفاصيل الباقة المطلوبة:",
+          ...orderDetails.split("\n"),
+        ]
+          .map((line) => (line ? `\u200F${line}` : line))
+          .join("\n")
+      : `
     مرحباً AR Marketing، أرغب بالتواصل مع فريقكم بخصوص مشروع جديد
 
     الاسم: ${data.fullName}
@@ -117,9 +140,12 @@ export default function ContactForm() {
     نوع العمل: ${businesses.find((b) => b.value === data.business)?.name ?? data.business}
     المطلوب: ${data.message}
     `
-    const encodedUrl = encodeURIComponent(whatsappMessage)
-    const whatsappUrl = `https://wa.me/963983728578?text=${encodedUrl}`
-    window.open(whatsappUrl, "_blank")
+    const whatsappUrl = `https://wa.me/963983728578?text=${encodeURIComponent(whatsappMessage)}`
+    if (orderDetails) {
+      window.location.assign(whatsappUrl)
+    } else {
+      window.open(whatsappUrl, "_blank")
+    }
   }
 
   return (

@@ -7,15 +7,14 @@ import {
   type Package,
 } from "@/data/packages"
 import { Separator } from "@workspace/ui/components/separator"
-import { buttonVariants } from "@workspace/ui/components/button"
-import { cn } from "@workspace/ui/lib/utils"
-import Link from "next/link"
+import PackageOrderButton from "@/components/package-order-button"
 import { notFound } from "next/navigation"
 import React from "react"
 import type { Metadata } from "next"
 import JsonLd from "@/components/json-ld"
 import { categoryLabels } from "@/data/packages"
 import { SITE_NAME, SITE_URL } from "@/lib/site"
+import ContactSection from "@/components/sections/contact-section"
 
 type PackagePageProps = {
   params: Promise<{ slug: string }>
@@ -66,7 +65,7 @@ export async function generateMetadata({
   }
 }
 
-function buildWhatsAppMessage(pkg: Package) {
+function buildPackageDetails(pkg: Package) {
   const packageDetails = [
     `اسم الباقة: ${pkg.name}`,
     `فئة الباقة: ${
@@ -84,21 +83,7 @@ function buildWhatsAppMessage(pkg: Package) {
       : ["- لا توجد"]),
   ]
 
-  return [
-    "مرحباً، أرغب بطلب الباقة التالية:",
-    "",
-    "بيانات التواصل:",
-    "الاسم الكامل: [الاسم الكامل]",
-    "البريد الإلكتروني: [البريد الإلكتروني]",
-    "الدولة: [الدولة]",
-    "نوع النشاط التجاري: [نوع النشاط التجاري]",
-    "الميزانية المتوقعة: [الميزانية المتوقعة]",
-    "",
-    "تفاصيل الباقة المطلوبة:",
-    ...packageDetails,
-  ]
-    .map((line) => (line ? `\u200F${line}` : line))
-    .join("\n")
+  return packageDetails.join("\n")
 }
 
 export function generateStaticParams() {
@@ -110,6 +95,7 @@ export default async function Page({ params }: PackagePageProps) {
   const pkg = packages.find((p) => p.slug === slug)
   if (!pkg) notFound()
   const description = getPackageDescription(pkg)
+  const packageDetails = buildPackageDetails(pkg)
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -147,19 +133,7 @@ export default async function Page({ params }: PackagePageProps) {
             }
             className="w-full not-md:text-center [&_h1]:text-3xl sm:[&_h1]:text-4xl lg:[&_h1]:text-5xl"
           ></SectionHeading>
-          <Link
-            href={`https://wa.me/12312948124?text=${encodeURIComponent(buildWhatsAppMessage(pkg))}`}
-            className={cn(
-              buttonVariants({
-                variant: "default",
-                className:
-                  "py-3 justify-center whitespace-normal bg-foreground px-10 text-center leading-relaxed font-thmanyah-subheading-sans text-background",
-                size: "lg",
-              })
-            )}
-          >
-            اطلب الآن
-          </Link>
+          <PackageOrderButton />
         </div>
         <h2 className="font-thmanyah-serif text-lg sm:text-xl">
           الميزات الأساسية
@@ -210,6 +184,12 @@ export default async function Page({ params }: PackagePageProps) {
           </div>
         </div>
       </SectionTemplate>
+      <ContactSection
+        id="package-contact"
+        title={`أكمل طلب ${pkg.name}`}
+        subtitle="أدخل بياناتك، ثم أرسل طلب الباقة عبر واتساب."
+        orderDetails={packageDetails}
+      />
     </div>
   )
 }
