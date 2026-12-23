@@ -4,10 +4,22 @@ import SectionTemplate from "@/components/section-template"
 import SectionHeading from "@/components/section-heading"
 import { motion } from "motion/react"
 
-export default function ContactSection() {
+type ContactSectionProps = {
+  id?: string
+  orderDetails?: string
+  title?: string
+  subtitle?: string
+}
+
+export default function ContactSection({
+  id = "contact",
+  orderDetails,
+  title = "حان الوقت لتصنع حضورك الرقمي !",
+  subtitle = "ابدأ اليوم، ودعنا نبني معًا علامة تجارية تستحق أن تُرى",
+}: ContactSectionProps) {
   return (
     <SectionTemplate
-      id="contact"
+      id={id}
       className="mt-50 pb-30 not-md:pt-15 not-lg:items-center"
     >
       <motion.div
@@ -17,8 +29,8 @@ export default function ContactSection() {
         transition={{ duration: 0.6, ease: "easeOut" }}
       >
         <SectionHeading
-          title="حان الوقت لتصنع حضورك الرقمي !"
-          subtitle="ابدأ اليوم، ودعنا نبني معًا علامة تجارية تستحق أن تُرى"
+          title={title}
+          subtitle={subtitle}
           className="gap-8 not-md:text-center"
         />
       </motion.div>
@@ -29,7 +41,7 @@ export default function ContactSection() {
         viewport={{  margin: "-60px" }}
         transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
       >
-        <ContactForm />
+        <ContactForm orderDetails={orderDetails} />
       </motion.div>
     </SectionTemplate>
   )
