@@ -167,16 +167,20 @@ const structuredData = [
   },
 ]
 
-async function FeaturedPortfolio({
+async function HomePortfolio({
   itemsPromise,
 }: {
   itemsPromise: ReturnType<typeof getPortfolioItems>
 }) {
   const portfolioItems = await itemsPromise
   const featuredItems =
-    portfolioItems?.filter((item) => item.featured).slice(0, 4) ?? null
+    portfolioItems?.filter((item) => item.featured).slice(0, 4) ?? []
+  const items =
+    featuredItems.length > 0
+      ? featuredItems
+      : portfolioItems?.slice(0, 4) ?? null
 
-  return <PortfolioSection items={featuredItems} />
+  return <PortfolioSection items={items} />
 }
 
 export default function Page() {
@@ -196,7 +200,7 @@ export default function Page() {
       <SectionTemplate id="portfolio" className="mt-20 w-full">
         <PortfolioSectionHeading />
         <Suspense fallback={<PortfolioSection items={null} loading />}>
-          <FeaturedPortfolio itemsPromise={portfolioItemsPromise} />
+          <HomePortfolio itemsPromise={portfolioItemsPromise} />
         </Suspense>
       </SectionTemplate>
       <PackagesSection />

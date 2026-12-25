@@ -52,7 +52,7 @@ export function PortfolioSectionHeading() {
     >
       <SectionHeading
         title="أعمالنا"
-        subtitle="ألقِ نظرة على بعضٍ من أعمالنا المميزة"
+        subtitle="ألقِ نظرة على بعضٍ من أعمالنا"
         className="gap-3 text-center lg:text-start"
       />
     </motion.div>
