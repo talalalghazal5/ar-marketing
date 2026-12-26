@@ -7,11 +7,6 @@ import ProjectMetadata from "@/components/ProjectMetadata"
 import ProjectCTA from "@/components/ProjectCTA"
 import SectionDivider from "@/components/SectionDivider"
 import Image from "next/image"
-import Link from "next/link"
-import { buttonVariants } from "@workspace/ui/components/button"
-import { PlayIcon } from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { cn } from "@workspace/ui/lib/utils"
 import type {
   DevelopmentPortfolioItem,
   PhotographyPortfolioItem,
@@ -32,6 +27,87 @@ function getDescription(description: string) {
   return normalized.length > 160
     ? `${normalized.slice(0, 157).trimEnd()}...`
     : normalized
+}
+
+type VfxMediaSource =
+  | { kind: "video" | "embed"; src: string }
+  | { kind: "unavailable" }
+
+function getVfxMediaSource(value: string): VfxMediaSource {
+  const trimmedValue = value.trim()
+  if (!trimmedValue) {
+    return { kind: "unavailable" }
+  }
+
+  const normalizedValue = /^https?:\/\//i.test(trimmedValue)
+    ? trimmedValue
+    : `https://${trimmedValue.replace(/^\/\//, "")}`
+
+  let url: URL
+
+  try {
+    url = new URL(normalizedValue)
+  } catch {
+    return { kind: "unavailable" }
+  }
+
+  if (url.protocol !== "http:" && url.protocol !== "https:") {
+    return { kind: "unavailable" }
+  }
+
+  const hostname = url.hostname.toLowerCase().replace(/^www\./, "")
+  const path = url.pathname
+
+  if (/\.(mp4|webm|ogg|ogv|m4v|mov)$/i.test(path)) {
+    return { kind: "video", src: url.href }
+  }
+
+  if (
+    hostname === "youtu.be" ||
+    hostname === "youtube.com" ||
+    hostname.endsWith(".youtube.com") ||
+    hostname === "youtube-nocookie.com"
+  ) {
+    const videoId =
+      hostname === "youtu.be"
+        ? path.split("/").filter(Boolean)[0]
+        : url.searchParams.get("v") ??
+          path.match(/^\/(?:embed|shorts|live)\/([^/?]+)/)?.[1]
+
+    if (videoId && /^[\w-]{11}$/.test(videoId)) {
+      const embedUrl = new URL(`https://www.youtube-nocookie.com/embed/${videoId}`)
+      const start = url.searchParams.get("start") ?? url.searchParams.get("t")
+      if (start && /^\d+$/.test(start)) {
+        embedUrl.searchParams.set("start", start)
+      }
+      return { kind: "embed", src: embedUrl.href }
+    }
+  }
+
+  if (hostname === "vimeo.com" || hostname === "player.vimeo.com") {
+    const videoId = path.match(/\/(?:video\/)?(\d+)/)?.[1]
+    if (videoId) {
+      const embedUrl = new URL(`https://player.vimeo.com/video/${videoId}`)
+      const hash = url.searchParams.get("h")
+      if (hash) {
+        embedUrl.searchParams.set("h", hash)
+      }
+      return { kind: "embed", src: embedUrl.href }
+    }
+  }
+
+  if (hostname === "drive.google.com") {
+    const fileId =
+      path.match(/\/file\/d\/([^/]+)/)?.[1] ?? url.searchParams.get("id")
+    if (fileId) {
+      return {
+        kind: "embed",
+        src: `https://drive.google.com/file/d/${encodeURIComponent(fileId)}/preview`,
+      }
+    }
+  }
+
+  return { kind: "video", src: url.href }
 }
 
 export async function generateMetadata({
@@ -90,11 +166,9 @@ async function ProjectContent({ params }: PortfolioPageProps) {
 
   if (!item) {
     return (
-      <SectionTemplate className="items-center justify-center">
         <h1 className="font-thmanyah-heading text-3xl">
           لم يتم العثور على العنصر
         </h1>
-      </SectionTemplate>
     )
   }
 
@@ -332,6 +406,9 @@ async function ProjectContent({ params }: PortfolioPageProps) {
   // Handle VFX Category
   if (item.itemCategory === "Vfx") {
     const vfxItem = item as VFXPortfolioItem
+    const vfxMedia = vfxItem.result
+      ? getVfxMediaSource(vfxItem.result)
+      : null
     return (
       <>
         <SectionTemplate className="pt-0">
@@ -356,25 +433,33 @@ async function ProjectContent({ params }: PortfolioPageProps) {
                 <h3 className="mb-4 font-thmanyah-heading text-2xl text-foreground">
                   النتيجة النهائية
                 </h3>
-                {/* <Link
-                  href={vfxItem.result}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(
-                    buttonVariants({ size: "lg", variant: "default" }),
-                    "rounded-xl px-8 py-6 text-base font-semibold shadow-lg shadow-primary/20 transition-all hover:shadow-primary/30 font-thmanyah-subheading-sans"
-                  )}
-                >
-                  <HugeiconsIcon icon={PlayIcon} className="me-2 size-5" />
-                  مشاهدة النتيجة النهائية
-                </Link> */}
-                <iframe
-                  src={vfxItem.result}
-                  allowFullScreen
-                  className="mt-10 h-200 w-full rounded-2xl bg-transparent"
-                  data-lenis-prevent
-                  loading="lazy"
-                ></iframe>
+                {vfxMedia?.kind === "video" && (
+                  <video
+                    src={vfxMedia.src}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    className="mt-10 aspect-video w-full rounded-2xl bg-black object-contain"
+                  >
+                    متصفحك لا يدعم تشغيل الفيديو.
+                  </video>
+                )}
+                {vfxMedia?.kind === "embed" && (
+                  <iframe
+                    src={vfxMedia.src}
+                    title={`النتيجة النهائية: ${item.title}`}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    className="mt-10 aspect-video w-full rounded-2xl bg-black"
+                    data-lenis-prevent
+                    loading="lazy"
+                  />
+                )}
+                {vfxMedia?.kind === "unavailable" && (
+                  <p className="mt-6 font-thmanyah-subheading-sans text-muted-foreground">
+                    رابط الفيديو غير صالح.
+                  </p>
+                )}
               </div>
             )}
           </div>
