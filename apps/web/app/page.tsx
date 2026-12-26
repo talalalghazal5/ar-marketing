@@ -9,6 +9,7 @@ import FaqSection from "@/components/sections/faq-section"
 import ReviewsSection from "@/components/sections/reviews-section"
 import ContactSection from "@/components/sections/contact-section"
 import WhoAreWeSection from "@/components/sections/who-are-we-section"
+import WhyArSection from "@/components/sections/why-ar-section"
 import WhyUsSection from "@/components/sections/why-us-section"
 import ProcessSection from "@/components/sections/process-section/process-section"
 import type { Metadata } from "next"
@@ -194,6 +195,7 @@ export default function Page() {
       <div className="fixed -right-100 -bottom-160 z-0 h-230 w-200 rounded-full bg-linear-to-br from-primary/70 to-accent/20 blur-[100px]" />
       <HeroSection />
       <WhoAreWeSection />
+      <WhyArSection />
       <WhyUsSection />
       <ProcessSection />
       <ServicesSection />
