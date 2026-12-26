@@ -52,10 +52,10 @@ import { Controller, useForm } from "react-hook-form"
 import z from "zod"
 
 const budgetOptions = [
-  { value: "under_1000", label: "أقل من 1,000 دولار" },
-  { value: "1000_to_1500", label: "من 1,000 إلى 1,500 دولار" },
-  { value: "1500_to_2000", label: "من 1,500 إلى 2,000 دولار" },
-  { value: "over_2000", label: "أكثر من 2,000 دولار" },
+  { value: "250_to_300", label: "من 250 إلى 300 دولار" },
+  { value: "350_to_500", label: "من 350 إلى 500 دولار" },
+  { value: "500_to_1000", label: "من 500 إلى 1000 دولار" },
+  { value: "over_1000", label: "أكثر من 1000 دولار" },
 ] as const
 
 const serviceOptions = [
@@ -230,8 +230,8 @@ export default function PackageDesignerForm() {
   const [phone, setPhone] = useState<string>("")
   const [business, setBusiness] = useState<string>("")
   const [budget, setBudget] = useState<
-    "under_1000" | "1000_to_1500" | "1500_to_2000" | "over_2000"
-  >("under_1000")
+    "250_to_300" | "350_to_500" | "500_to_1000" | "over_1000"
+  >("250_to_300")
   const packageSchema = z.object({
     projectType: z.enum(["startup", "existing"], {
       error: "يرجى اختيار نوع الشركة",
@@ -281,7 +281,7 @@ export default function PackageDesignerForm() {
         .min(1, { error: "يرجى إدخال اسم النشاط التجاري" })
         .max(100, { error: "يجب ألا يتجاوز اسم النشاط التجاري 100 حرف" }),
       budget: z
-        .enum(["under_1000", "1000_to_1500", "1500_to_2000", "over_2000"], {
+        .enum(["250_to_300", "350_to_500", "500_to_1000", "over_1000"], {
           error: "يرجى اختيار الميزانية",
         })
         .optional()
@@ -311,7 +311,7 @@ export default function PackageDesignerForm() {
         name: "",
         phone: "",
         businessName: "",
-        budget: "under_1000",
+        budget: "250_to_300",
       },
     },
   })
