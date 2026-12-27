@@ -20,7 +20,12 @@ import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site"
 import { getPortfolioItems } from "@/lib/portfolio-data"
 import { Suspense } from "react"
 import PackagesSection from "@/components/sections/packages-section"
-import { categoryLabels, getPackageDescription, packages } from "@/data/packages"
+import BusinessTypesSection from "@/components/sections/business-types-section"
+import {
+  categoryLabels,
+  getPackageDescription,
+  packages,
+} from "@/data/packages"
 
 export const dynamic = "force-dynamic"
 
@@ -179,7 +184,7 @@ async function HomePortfolio({
   const items =
     featuredItems.length > 0
       ? featuredItems
-      : portfolioItems?.slice(0, 4) ?? null
+      : (portfolioItems?.slice(0, 4) ?? null)
 
   return <PortfolioSection items={items} />
 }
@@ -196,6 +201,7 @@ export default function Page() {
       <HeroSection />
       <WhoAreWeSection />
       <WhyArSection />
+      <BusinessTypesSection />
       <WhyUsSection />
       <ProcessSection />
       <ServicesSection />
