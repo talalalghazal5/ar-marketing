@@ -29,7 +29,7 @@ const fontMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "شركة تسويق رقمي متكامل لنمو أعمالك",
+    default: "شركة AR للتسويق المتكامل",
     template: "%s | AR Marketing",
   },
   description: SITE_DESCRIPTION,
