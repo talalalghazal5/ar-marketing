@@ -30,10 +30,10 @@ import {
 export const dynamic = "force-dynamic"
 
 const homeDescription =
-  "AR Marketing شركة تسويق رقمي تقدم الاستراتيجية وإدارة منصات التواصل والهوية البصرية والإعلانات وتحسين محركات البحث، مع باقات للشركات الناشئة والعلامات التجارية وباقات مخصصة."
+  "شركة تسويق متكاملة تساهم بنمو مشروعك وفق احتياجاته من تصميم الهوية الى تطوير المواقع و التطبيقات، وتقدم خدمة تصميم ثلاثي الابعاد كنماذج اولية لترى منتجك قبل تصنيعه و طرحه بالاسواق"
 
 export const metadata: Metadata = {
-  title: "شركة تسويق رقمي متكامل لنمو أعمالك",
+  title: "شركة AR للتسويق المتكامل",
   description: homeDescription,
   alternates: {
     canonical: "/",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "شركة تسويق رقمي متكامل لنمو أعمالك",
+    title: "شركة AR للتسويق المتكامل",
     description: homeDescription,
     images: [
       {
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "شركة تسويق رقمي متكامل لنمو أعمالك",
+    title: "شركة AR للتسويق المتكامل",
     description: homeDescription,
     images: ["/images/Marketing.jpg"],
   },
@@ -107,7 +107,7 @@ const structuredData = [
     "@type": "WebPage",
     "@id": `${SITE_URL}/#webpage`,
     url: SITE_URL,
-    name: "شركة تسويق رقمي متكامل لنمو أعمالك",
+    name: "شركة AR للتسويق المتكامل",
     description: homeDescription,
     inLanguage: "ar",
     isPartOf: {
