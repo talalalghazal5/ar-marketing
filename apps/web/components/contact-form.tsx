@@ -140,7 +140,7 @@ export default function ContactForm({ orderDetails }: ContactFormProps) {
     نوع العمل: ${businesses.find((b) => b.value === data.business)?.name ?? data.business}
     المطلوب: ${data.message}
     `
-    const whatsappUrl = `https://wa.me/963983728578?text=${encodeURIComponent(whatsappMessage)}`
+    const whatsappUrl = `https://wa.me/12312948124?text=${encodeURIComponent(whatsappMessage)}`
     if (orderDetails) {
       window.location.assign(whatsappUrl)
     } else {
