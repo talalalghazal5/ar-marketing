@@ -6,35 +6,25 @@ import { motion } from "motion/react"
 
 const reviews = [
   {
-    name: "أحمد خالد",
-    username: "@ahmedk",
+    name: "مطبخ وملحمة الحسن",
+    username: "alhasan_cuisine",
     quote:
-      "فريق مثالي مليء بالخبرة وعملية التعاون من بداية الطريق إلى التسليم بشكل سليم، وتقديم النتائج الجودة العالية وتحسين المنتج والخدمة لتحقيق أهدافنا.",
+      "قدموا لنا عملاً مميزاً، وحددوا نوع المحتوى الأنسب لمشروعنا، وتولوا مسؤولية إنتاجه بالكامل، كما زادت مبيعاتنا إلى الضعف منذ بداية رحلتنا معهم.",
     layout: "featured",
   },
   {
-    name: "سارة علي",
-    username: "@saraali",
-    quote: "أعجبني الاهتمام بالتفاصيل وجودة التصاميم.",
+    name: "شركة الأمان للمصاعد",
+    username: "alaman_elevators",
+    quote:
+      "ساعدونا على بناء هوية بصرية تعكس طبيعة شركتنا، وكان التعامل معهم راقياً واحترافياً.",
     layout: "medium",
   },
   {
-    name: "محمد ياسين",
-    username: "@mohammad",
-    quote: "التزموا بالموعد النهائي وكانت النتيجة أفضل من المتوقع.",
+    name: "شركة R.A للتنظيف المتكامل",
+    username: "r.a_integrated_cleaning",
+    quote:
+      "رافقونا منذ البداية، من دراسة السوق، إلى بناء الهوية والتصوير، وكانت النتيجة مرضية جداً بالنسبة لنا.",
     layout: "medium",
-  },
-  {
-    name: "نور الحسن",
-    username: "@nourh",
-    quote: "تجربة ممتازة والتواصل مع الفريق كان سريعًا وواضحًا.",
-    layout: "wide",
-  },
-  {
-    name: "عمر الشامي",
-    username: "@omarsh",
-    quote: "ساعدونا في تطوير هوية احترافية تعكس علامتنا التجارية.",
-    layout: "small",
   },
 ]
 
@@ -44,20 +34,20 @@ export default function ReviewsSection() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{  margin: "-80px" }}
+        viewport={{ margin: "-80px" }}
         transition={{ duration: 0.6, ease: "easeOut" }}
       >
         <SectionHeading
           title="الآراء والتقييمات"
           subtitle="شاهد ماذا يقول الناس عنا"
-          className="gap-3 text-start space-y-5 not-md:text-center"
+          className="gap-3 space-y-5 text-start not-md:text-center"
         />
       </motion.div>
-      {/* <motion.div
+      <motion.div
         className="grid items-center gap-3 self-center sm:grid-cols-1 md:grid-cols-2 lg:max-w-[80%] lg:grid-cols-12"
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{  margin: "-60px" }}
+        viewport={{ margin: "-60px" }}
         transition={{ duration: 0.7, ease: "easeOut", delay: 0.15 }}
       >
         {reviews.map((review, index) => (
@@ -72,11 +62,10 @@ export default function ReviewsSection() {
             quote={review.quote}
           />
         ))}
-        
-      </motion.div> */}
-      <div className="w-full border rounded-2xl flex justify-center items-center text-foreground/60 bg-accent h-40 border-dashed border-primary">
+      </motion.div>
+      {/* <div className="w-full border rounded-2xl flex justify-center items-center text-foreground/60 bg-accent h-40 border-dashed border-primary">
         under construction
-      </div>
+      </div> */}
     </SectionTemplate>
   )
 }
